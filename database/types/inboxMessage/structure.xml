@@ -1,0 +1,12 @@
+<structure collectionName="inboxMessages" name="inboxMessage">
+    <field name="id" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" primaryKey="true" type="java.util.UUID"/>
+    <field foreignKey="nabu.frameworks.inbox.database.types.inboxDefinition:id" name="inboxDefinitionId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    <field name="started" timezone="UTC" type="java.util.Date"/>
+    <field minOccurs="0" name="stopped" timezone="UTC" type="java.util.Date"/>
+    <field comment="Once the due date is past, it is automatically stopped. It is not calculated from the definition to allow for local deviation." minOccurs="0" name="due" timezone="UTC" type="java.util.Date"/>
+    <field comment="The calculated expiry date (based on stopped). It is not resolved real time to allow for local deviation." minOccurs="0" name="expires" timezone="UTC" type="java.util.Date"/>
+    <field comment="The context for this message. If nothing is filled in, it is assumed to be global" minOccurs="0" name="contextId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    <field comment="Correlate this inbox instance to a particular instance of something else (e.g. a process instance). It is not for security but for grouping purposes." minOccurs="0" name="instanceId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    <field comment="the priority of the message, defaults to 0" name="priority" type="java.lang.Integer"/>
+    <field comment="a custom state that can be assigned to the inbox, this is a &quot;code&quot; which can be used to base business logic on" minOccurs="0" name="state" type="java.lang.String"/>
+</structure>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<webModule>
+    <webFragments>nabu.frameworks.inbox.rest.message.list</webFragments>
+    <webFragments>nabu.frameworks.inbox.rest.message.read</webFragments>
+    <webFragments>nabu.frameworks.inbox.rest.message.archive</webFragments>
+</webModule>

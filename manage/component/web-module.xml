@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<webModule>
+    <webFragments>nabu.frameworks.inbox.crud.inboxDefinition</webFragments>
+    <webFragments>nabu.frameworks.inbox.crud.inboxDefinitionLink</webFragments>
+    <webFragments>nabu.frameworks.inbox.crud.inboxMessage</webFragments>
+    <webFragments>nabu.frameworks.inbox.crud.inboxMessageProperty</webFragments>
+    <webFragments>nabu.frameworks.inbox.crud.inboxMessageRecipient</webFragments>
+    <audience>MANAGER</audience>
+</webModule>

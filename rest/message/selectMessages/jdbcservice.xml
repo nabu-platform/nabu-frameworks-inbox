@@ -1,0 +1,22 @@
+<jdbcService xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<outputDefinition>nabu.frameworks.inbox.rest.message.inboxMessage</outputDefinition>
+	<sql>select 
+	im.id,
+	im.started,
+	im.stopped,
+	im.state,
+	id.name,
+	id.title,
+	id.description,
+	imr.read,
+	imr.archived
+from ~inbox_messages im
+	join ~inbox_definitions id on im.inbox_definition_id = id.id
+	left outer join ~inbox_message_recipients imr 
+		on imr.inbox_message_id = im.id 
+		and imr.authentication_id = any(:authenticationId)
+		-- must not be archived
+		and imr.archived is null
+where (imr.id is null 
+		or (im.context_id is null and (im.expires is null or im.expires &gt; current_timestamp)))</sql>
+</jdbcService>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<crud>
+    <allowHeaderAsQueryParameter>true</allowHeaderAsQueryParameter>
+    <basePath>/crud</basePath>
+    <broadcastCreate>false</broadcastCreate>
+    <broadcastUpdate>false</broadcastUpdate>
+    <coreType>nabu.frameworks.inbox.database.types.inboxDefinition</coreType>
+    <createPermission>inbox.manage</createPermission>
+    <createRole>$user</createRole>
+    <deletePermission>inbox.manage</deletePermission>
+    <deleteRole>$user</deleteRole>
+    <getPermission>inbox.manage</getPermission>
+    <hooks>false</hooks>
+    <listPermission>inbox.manage</listPermission>
+    <listRole>$user</listRole>
+    <provider>nabu.services.crud.provider.basic.provider</provider>
+    <restLimitToUser>true</restLimitToUser>
+    <updatePermission>inbox.manage</updatePermission>
+    <updateRole>$user</updateRole>
+    <useAsAuthorizationServiceContext>false</useAsAuthorizationServiceContext>
+    <useExplicitLanguage>false</useExplicitLanguage>
+    <useGlobalPermissionContext>true</useGlobalPermissionContext>
+    <useLanguage>false</useLanguage>
+    <useListOutputForCreate>true</useListOutputForCreate>
+    <useListOutputForUpdate>true</useListOutputForUpdate>
+    <useProjectAsPermissionContext>false</useProjectAsPermissionContext>
+    <useServiceContextAsPermissionContext>false</useServiceContextAsPermissionContext>
+    <useWebApplicationAsPermissionContext>false</useWebApplicationAsPermissionContext>
+</crud>

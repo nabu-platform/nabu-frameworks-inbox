@@ -1,0 +1,5 @@
+<structure interface="nabu.frameworks.inbox.rest.message.list:api" name="pipeline">
+    <structure name="input"/>
+    <structure name="output"/>
+    <structure definition="be.nabu.libs.authentication.api.Token" minOccurs="0" name="token"/>
+</structure>

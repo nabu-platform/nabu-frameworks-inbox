@@ -1,0 +1,1 @@
+<structure allow="authenticationId" name="recipientResult" superType="nabu.frameworks.inbox.database.types.inboxMessageRecipient"/>

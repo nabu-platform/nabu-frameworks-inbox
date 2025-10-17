@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.types.structure.StructureManager" created="2025-10-17T11:01:24.135+02:00" lastModified="2025-10-17T12:00:07.314+02:00" leaf="true" version="6">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.frameworks.inbox.database.types.inboxMessage</references>
+    <references>java.lang.String</references>
+    <references>java.util.Date</references>
+</node>

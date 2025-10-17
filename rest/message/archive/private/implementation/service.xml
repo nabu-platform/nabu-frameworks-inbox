@@ -1,0 +1,141 @@
+<sequence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		disabled="false"
+		id="ffc6a815e9404548b1187493607f103c"
+		lineNumber="1">
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			disabled="false"
+			id="d6a306f76f824e0cb747e3884998f266"
+			lineNumber="2">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="a9092d71c7bc49d98caf216d4b366356"
+				serviceId="nabu.utils.Runtime.getCurrentToken"
+				resultName="result826676b2a98a4d5ab46a34e64b7fa177"
+				temporaryMapping="true"
+				x="94"
+				y="30"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+				disabled="false"
+				id="e5e1f63c93694454aec90e2958f82b7f"
+				fixedValue="false">
+			<from>result826676b2a98a4d5ab46a34e64b7fa177/token</from>
+			<to>token</to>
+		</steps>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.Switch"
+			disabled="false"
+			id="e63f19cdd0a74bf38191b1b5ad5e0d89"
+			lineNumber="3"
+			query="token/authenticationId">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+				comment="We don't do anything with this"
+				disabled="false"
+				id="19ac4574a453425a827771a5990d310b"
+				label="null"
+				lineNumber="4">
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Sequence"
+				disabled="false"
+				id="372bf4bdd6954d6d80c99ab5b51601ce"
+				lineNumber="5">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+					disabled="false"
+					id="eb8f33546f9d4612b4555e7cab65efd1"
+					lineNumber="6">
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="e074af28972444b0bad61abd930f0d46"
+						serviceId="nabu.frameworks.inbox.crud.inboxMessageRecipient.services.list"
+						resultName="result11aedf1f25c24a8dba61e42465923d0b"
+						temporaryMapping="true"
+						x="141"
+						y="67"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="d509c15ce615492fba21a26cdb683ea2"
+							fixedValue="false">
+						<from>input/path/messageId</from>
+						<to>filter/inboxMessageId[0]</to>
+					</steps>
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="36f1b10d7a654473a75001d9bcd8c712"
+							fixedValue="false">
+						<from>token/authenticationId</from>
+						<to>filter/authenticationId[0]</to>
+					</steps>
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="19a4e08df0a6497b91338930b2223158"
+						fixedValue="false">
+					<from>result11aedf1f25c24a8dba61e42465923d0b/results[0]</from>
+					<to>recipient</to>
+				</steps>
+			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Break"
+					comment="We don't update the read if it is already read"
+					disabled="false"
+					id="0e1aae9d4ea74157826afdc10d52334f"
+					label="!recipient || recipient/archived != null"
+					lineNumber="7">
+				<count>2</count>
+			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+					disabled="false"
+					id="2ea02c9ac8514023bd547956913ffa3d"
+					lineNumber="8">
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="57eada42faf0489b8af1c8a1dd626ffa"
+						serviceId="nabu.utils.Date.now"
+						resultName="result736db9a4e1b7466f9ae4a1df91a7f909"
+						temporaryMapping="true"
+						x="310"
+						y="134"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="051c0673f4e2402b968c73699284cac1"
+						fixedValue="false">
+					<from>result736db9a4e1b7466f9ae4a1df91a7f909/date</from>
+					<to>recipient/archived</to>
+				</steps>
+			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+					disabled="false"
+					id="67f7825637064fb4828995a7e19a49f3"
+					lineNumber="9">
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="0da615b976d34646a6c3ef3d5cddee65"
+						serviceId="nabu.services.jdbc.Services.update"
+						resultName="resultd23350e3960c4cae8418880cc96ecfd5"
+						temporaryMapping="true"
+						x="180"
+						y="166"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="d89acca4c3f54822ac0abdf1b30a7aca"
+							fixedValue="false">
+						<from>recipient</from>
+						<to>instances[0]</to>
+					</steps>
+				</steps>
+			</steps>
+		</steps>
+	</steps>
+</sequence>

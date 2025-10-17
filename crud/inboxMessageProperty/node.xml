@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.services.crud.CRUDArtifactManager" created="2025-10-17T09:48:49.859+02:00" lastModified="2025-10-17T12:42:08.793+02:00" leaf="false" version="4">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.frameworks.inbox.database.types.inboxMessageProperty</references>
+    <references>nabu.services.crud.provider.basic.provider</references>
+</node>

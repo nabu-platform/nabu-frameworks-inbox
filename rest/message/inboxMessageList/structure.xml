@@ -1,0 +1,4 @@
+<structure name="inboxMessageList">
+    <structure allow="id, started, stopped, state" definition="nabu.frameworks.inbox.rest.message.inboxMessage" maxOccurs="unbounded" minOccurs="0" name="messages"/>
+    <structure definition="be.nabu.eai.repository.api.Page" minOccurs="0" name="page"/>
+</structure>
