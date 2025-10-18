@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.services.jdbc.JDBCServiceManager" created="2025-10-17T11:01:02.573+02:00" lastModified="2025-10-17T12:28:31.549+02:00" leaf="false" version="49">
+<node artifactManager="be.nabu.eai.module.services.jdbc.JDBCServiceManager" created="2025-10-17T11:01:02.573+02:00" lastModified="2025-10-17T14:19:42.100+02:00" leaf="false" version="51">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>

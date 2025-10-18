@@ -18,5 +18,6 @@ from ~inbox_messages im
 		-- must not be archived
 		and imr.archived is null
 where (imr.id is null 
-		or (im.context_id is null and (im.expires is null or im.expires &gt; current_timestamp)))</sql>
+		or (im.context_id is null and (im.expires is null or im.expires &gt; current_timestamp)))
+	and (:contextId is null or im.context_id = any(:contextId))</sql>
 </jdbcService>
