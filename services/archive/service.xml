@@ -1,0 +1,138 @@
+<sequence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		disabled="false"
+		id="c8d36ee265e2402299e8f3c5c6792c73"
+		lineNumber="1">
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			disabled="false"
+			id="92c410ada16b402c8618f967e114fe97"
+			label="input/archived == null"
+			lineNumber="2">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="c4936ba6a8a642e688ab1f90997eb612"
+				serviceId="nabu.utils.Date.now"
+				resultName="result9a08644a1a0d4b11a5a2e436c8a07476"
+				temporaryMapping="true"
+				x="34"
+				y="39"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+				disabled="false"
+				id="866b9ffb51ff4e2cb8c209ca3f4de2d1"
+				fixedValue="false">
+			<from>result9a08644a1a0d4b11a5a2e436c8a07476/date</from>
+			<to>input/archived</to>
+		</steps>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			comment="Stop the message first"
+			disabled="false"
+			id="7cbeeb81172f4eda807a06ef56b5fd7c"
+			lineNumber="3">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="867260b0d9524cde826c23056e5539e1"
+				serviceId="nabu.frameworks.inbox.services.stop"
+				resultName="result571722e9f693498b886f8b9559fea189"
+				temporaryMapping="true"
+				x="112"
+				y="46"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="e1a8d6977a6e45589d6be8462f6df5a1"
+					fixedValue="false">
+				<from>input/connectionId</from>
+				<to>connectionId</to>
+			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="de6168cf62364f4f985acbcc3f706f68"
+					fixedValue="false">
+				<from>input/inboxMessageId</from>
+				<to>inboxMessageIds[0]</to>
+			</steps>
+		</steps>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			comment="Get all the recipients that are not yet archived (or archived in the future)"
+			disabled="false"
+			id="96c0e80d639a4db4a19202d522fedf7e"
+			lineNumber="4">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="f69b1325aa8842cd91bff0b8db0e9cd7"
+				serviceId="nabu.frameworks.inbox.crud.inboxMessageRecipient.services.list"
+				resultName="resultae0818b5d44f4151b6950fd9cc7ed238"
+				temporaryMapping="true"
+				x="59"
+				y="53"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="445fc91287644f70a07d1a76e201416e"
+					fixedValue="false">
+				<from>input/inboxMessageId</from>
+				<to>filter/inboxMessageId[0]</to>
+			</steps>
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+				disabled="false"
+				id="8be4b35c3b0441fb9b4aebb6a30cd574"
+				fixedValue="false">
+			<from>resultae0818b5d44f4151b6950fd9cc7ed238/results[archived == null || archived &gt; /input/archived]</from>
+			<to>recipients</to>
+		</steps>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.For"
+			disabled="false"
+			id="53ef21b1053b49dc9343768092fcf66c"
+			lineNumber="5"
+			variable="recipient">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+				disabled="false"
+				id="ec23841669d24b98b2e2a9bdf8b38f23"
+				lineNumber="6">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="fc13abfac4f64cd894a4323e5b3031d2"
+					fixedValue="false">
+				<from>input/archived</from>
+				<to>recipient/archived</to>
+			</steps>
+		</steps>
+		<query>recipients</query>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			disabled="false"
+			id="2def663ca87140f896cba52d4d0a08e8"
+			label="recipients"
+			lineNumber="7">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="f8ebc74536584459a2f9218731e5d343"
+				serviceId="nabu.services.jdbc.Services.update"
+				resultName="result94ce194d30f54c919a888ff67f847395"
+				temporaryMapping="true"
+				x="30"
+				y="95"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="860dd06667aa494aba439c7862f85052"
+					fixedValue="false">
+				<from>recipients</from>
+				<to>instances</to>
+			</steps>
+		</steps>
+	</steps>
+</sequence>

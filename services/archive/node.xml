@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-10-21T14:26:00.432+02:00" lastModified="2025-10-21T14:29:04.741+02:00" leaf="true" version="13">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.services.jdbc.Services.update</references>
+    <references>java.util.Date</references>
+    <references>nabu.utils.Date.now</references>
+    <references>java.lang.String</references>
+    <references>java.util.UUID</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessageRecipient.services.list</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessageRecipient.types.output</references>
+    <references>nabu.frameworks.inbox.services.stop</references>
+</node>

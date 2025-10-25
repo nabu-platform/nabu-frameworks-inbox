@@ -1,7 +1,10 @@
-<structure allow="id, started, stopped, state" name="inboxMessage" superType="nabu.frameworks.inbox.database.types.inboxMessage">
+<structure allow="id, started, stopped, priority" name="inboxMessage" superType="nabu.frameworks.inbox.database.types.inboxMessage">
     <field comment="Logical name" foreignName="inboxDefinitionId:name" name="name" type="java.lang.String"/>
     <field comment="User facing title" foreignName="inboxDefinitionId:title" name="title" translatable="true" type="java.lang.String"/>
     <field foreignName="inboxDefinitionId:description" minOccurs="0" name="description" translatable="true" type="java.lang.String"/>
     <field comment="When they read it" minOccurs="0" name="read" timezone="UTC" type="java.util.Date"/>
-    <field comment="When the user is no longer interested in seeing this" minOccurs="0" name="archived" timezone="UTC" type="java.util.Date"/>
+    <field minOccurs="0" name="state" type="java.lang.String"/>
+    <field minOccurs="0" name="stateTitle" type="java.lang.String"/>
+    <field minOccurs="0" name="stateDescription" type="java.lang.String"/>
+    <structure allow="name, value" definition="nabu.frameworks.inbox.rest.message.property" maxOccurs="unbounded" minOccurs="0" name="properties"/>
 </structure>

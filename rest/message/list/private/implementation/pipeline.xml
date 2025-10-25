@@ -2,4 +2,6 @@
     <structure name="input"/>
     <structure name="output"/>
     <structure definition="be.nabu.libs.authentication.api.Token" minOccurs="0" name="token"/>
+    <field minOccurs="0" name="connectionId" type="java.lang.String"/>
+    <structure collectionName="inboxMessageProperties" definition="nabu.frameworks.inbox.crud.inboxMessageProperty.types.output" enricher="nabu.frameworks.inbox.crud.inboxMessageProperty.services.list" maxOccurs="unbounded" minOccurs="0" name="properties" persister="nabu.frameworks.inbox.crud.inboxMessageProperty.batch.updateAll"/>
 </structure>

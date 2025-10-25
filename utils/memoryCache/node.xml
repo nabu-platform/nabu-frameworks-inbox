@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.cache.provider.memory.MemoryCacheProviderManager" created="2025-10-21T09:20:00.422+02:00" lastModified="2025-10-21T09:20:08.362+02:00" leaf="true" version="3">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+</node>

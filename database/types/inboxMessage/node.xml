@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.types.structure.StructureManager" created="2025-09-12T10:11:08.528+02:00" lastModified="2025-10-17T10:06:36.076+02:00" leaf="true" version="17">
+<node artifactManager="be.nabu.eai.module.types.structure.StructureManager" created="2025-09-12T10:11:08.528+02:00" lastModified="2025-10-21T12:15:41.511+02:00" leaf="true" version="31">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
     <properties/>
     <references>java.util.UUID</references>
-    <references>nabu.frameworks.inbox.database.types.inboxDefinition</references>
     <references>java.util.Date</references>
-    <references>java.lang.Integer</references>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinition</references>
+    <references>java.lang.Long</references>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinitionState</references>
     <references>java.lang.String</references>
+    <references>java.lang.Boolean</references>
 </node>

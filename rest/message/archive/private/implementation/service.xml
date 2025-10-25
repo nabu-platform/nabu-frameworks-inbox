@@ -79,12 +79,31 @@
 					<from>result11aedf1f25c24a8dba61e42465923d0b/results[0]</from>
 					<to>recipient</to>
 				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="5e6c45f2e33c4e969aa32e709ccada93"
+						serviceId="nabu.utils.Date.now"
+						resultName="result8a1dc706a81146588e9af0ef7160c2ad"
+						temporaryMapping="true"
+						x="217"
+						y="207"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="d06b1d1c8f5a468fa4d86512a082974a"
+						fixedValue="false">
+					<from>result8a1dc706a81146588e9af0ef7160c2ad/date</from>
+					<to>date</to>
+				</steps>
 			</steps>
 			<steps xsi:type="be.nabu.libs.services.vm.step.Break"
-					comment="We don't update the read if it is already read"
+					comment="Don't update if already archived in the past"
 					disabled="false"
 					id="0e1aae9d4ea74157826afdc10d52334f"
-					label="!recipient || recipient/archived != null"
+					label="!recipient || (recipient/archived != null &amp;&amp; recipient/archived &lt;= date)"
 					lineNumber="7">
 				<count>2</count>
 			</steps>
@@ -92,23 +111,11 @@
 					disabled="false"
 					id="2ea02c9ac8514023bd547956913ffa3d"
 					lineNumber="8">
-				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-						disabled="false"
-						id="57eada42faf0489b8af1c8a1dd626ffa"
-						serviceId="nabu.utils.Date.now"
-						resultName="result736db9a4e1b7466f9ae4a1df91a7f909"
-						temporaryMapping="true"
-						x="310"
-						y="134"
-						invocationOrder="0"
-						asynchronous="false"
-						recache="false">
-				</steps>
 				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 						disabled="false"
-						id="051c0673f4e2402b968c73699284cac1"
+						id="a1389875a4f141b8ae3a6f0686972e47"
 						fixedValue="false">
-					<from>result736db9a4e1b7466f9ae4a1df91a7f909/date</from>
+					<from>date</from>
 					<to>recipient/archived</to>
 				</steps>
 			</steps>

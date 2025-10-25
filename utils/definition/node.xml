@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.types.structure.StructureManager" created="2025-10-21T09:16:54.430+02:00" lastModified="2025-10-21T09:18:44.803+02:00" leaf="true" version="5">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinition</references>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinitionLink</references>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinitionState</references>
+</node>

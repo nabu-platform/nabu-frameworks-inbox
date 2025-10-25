@@ -2,7 +2,7 @@
 <restInterface>
     <method>GET</method>
     <path>/inbox/message</path>
-    <queryParameters>limit, offset, orderBy, id, contextId</queryParameters>
+    <queryParameters>limit, offset, orderBy, contextId, read, id</queryParameters>
     <useServiceContextAsPermissionContext>false</useServiceContextAsPermissionContext>
     <useWebApplicationAsPermissionContext>false</useWebApplicationAsPermissionContext>
     <useProjectAsPermissionContext>false</useProjectAsPermissionContext>

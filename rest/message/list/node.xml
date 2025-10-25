@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.rest.provider.RESTServiceManager" created="2025-10-17T09:49:20.113+02:00" lastModified="2025-10-17T12:29:59.639+02:00" leaf="true" version="17">
+<node artifactManager="be.nabu.eai.module.rest.provider.RESTServiceManager" created="2025-10-17T09:49:20.113+02:00" lastModified="2025-10-21T12:25:14.377+02:00" leaf="true" version="26">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
     <properties/>
-    <references>nabu.services.jdbc.Services.paging</references>
     <references>nabu.utils.Runtime.getCurrentToken</references>
     <references>nabu.frameworks.inbox.rest.message.inboxMessageList</references>
     <references>nabu.frameworks.inbox.rest.message.selectMessages</references>
     <references>nabu.services.jdbc.Services.page</references>
     <references>be.nabu.libs.authentication.api.Token</references>
     <references>nabu.frameworks.inbox.rest.message.selectAnonymousMessages</references>
+    <references>nabu.services.jdbc.Services.paging</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessageProperty.services.list</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessageProperty.types.output</references>
+    <references>java.lang.String</references>
+    <references>nabu.protocols.jdbc.pool.Services.connectionForContext</references>
 </node>

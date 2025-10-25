@@ -26,7 +26,7 @@
     </filters>
     <filters>
         <caseInsensitive>false</caseInsensitive>
-        <key>state</key>
+        <key>definitionStateId</key>
         <operator>=</operator>
         <or>false</or>
         <input>true</input>

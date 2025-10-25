@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.services.crud.CRUDArtifactManager" created="2025-10-17T09:48:35.399+02:00" lastModified="2025-10-17T12:46:01.489+02:00" leaf="false" version="5">
+<node artifactManager="be.nabu.eai.module.services.crud.CRUDArtifactManager" created="2025-10-17T09:48:35.399+02:00" lastModified="2025-10-21T11:53:43.044+02:00" leaf="false" version="6">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>

@@ -4,12 +4,8 @@
     <field comment="User facing title" name="title" translatable="true" type="java.lang.String"/>
     <field minOccurs="0" name="description" translatable="true" type="java.lang.String"/>
     <field comment="The permission needed on the ownerid context to view this." minOccurs="0" name="permission" type="java.lang.String"/>
-    <field comment="How many people must see this? 0 means everyone." name="multiplicity" type="java.lang.Long"/>
-    <field comment="After which time the message is no longer relevant. It starts counting from the &quot;stopped&quot;." minOccurs="0" name="expires" type="be.nabu.libs.types.base.Duration"/>
-    <field comment="If the user has not archived the message yet, it will auto-archive after this time" minOccurs="0" name="archived" type="be.nabu.libs.types.base.Duration"/>
-    <field comment="How much time is afforded before it automatically becomes stopped. It starts counting from the started." minOccurs="0" name="due" type="be.nabu.libs.types.base.Duration"/>
-    <field comment="notification, task, process" name="definitionType" type="java.lang.String"/>
-    <field comment="When inbox definitions are related to one another" minOccurs="0" name="relatedId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
-    <field minOccurs="0" name="relationType" type="java.lang.String"/>
-    <field comment="The specification to calculate the recipients for messages of this type: nabu.frameworks.inbox.specs.calculateRecipients" minOccurs="0" name="calculateRecipientsService" type="java.lang.String"/>
+    <field comment="If filled in, this prefills the &quot;read&quot; (based on the started). After this time it is no longer flagged as &quot;new&quot; for the user." minOccurs="0" name="expires" type="be.nabu.libs.types.base.Duration"/>
+    <field comment="This prefills the &quot;archived&quot; which will automatically remove the message from the inboxes of the users (based on the started)" minOccurs="0" name="archived" type="be.nabu.libs.types.base.Duration"/>
+    <field comment="This can automatically fill in the stopped if no explicit stopped is filled in" minOccurs="0" name="due" type="be.nabu.libs.types.base.Duration"/>
+    <field comment="If no recipients are provided, this service is used to calculate which ones to set. This is the specification: nabu.frameworks.inbox.specs.calculateRecipients" minOccurs="0" name="calculateRecipientsService" type="java.lang.String"/>
 </structure>

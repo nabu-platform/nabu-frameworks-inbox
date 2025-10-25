@@ -3,4 +3,5 @@
     <structure name="output"/>
     <structure definition="be.nabu.libs.authentication.api.Token" minOccurs="0" name="token"/>
     <structure collectionName="inboxMessageRecipients" definition="nabu.frameworks.inbox.crud.inboxMessageRecipient.types.output" enricher="nabu.frameworks.inbox.crud.inboxMessageRecipient.services.list" minOccurs="0" name="recipient" persister="nabu.frameworks.inbox.crud.inboxMessageRecipient.batch.updateAll"/>
+    <field minOccurs="0" name="date" type="java.util.Date"/>
 </structure>

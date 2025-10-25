@@ -1,0 +1,16 @@
+<structure name="pipeline">
+    <structure name="input">
+        <field minOccurs="0" name="connectionId" type="java.lang.String"/>
+        <field name="inboxMessageId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    </structure>
+    <structure name="output"/>
+    <structure collectionName="inboxMessages" definition="nabu.frameworks.inbox.crud.inboxMessage.types.output" enricher="nabu.frameworks.inbox.crud.inboxMessage.services.list" name="inboxMessage" persister="nabu.frameworks.inbox.crud.inboxMessage.batch.updateAll"/>
+    <structure definition="nabu.frameworks.inbox.utils.definition" minOccurs="0" name="definition"/>
+    <structure collectionName="inboxMessageRecipients" definition="nabu.frameworks.inbox.crud.inboxMessageRecipient.types.output" enricher="nabu.frameworks.inbox.crud.inboxMessageRecipient.services.list" maxOccurs="unbounded" minOccurs="0" name="currentRecipients" persister="nabu.frameworks.inbox.crud.inboxMessageRecipient.batch.updateAll"/>
+    <structure allow="authenticationId" definition="nabu.frameworks.inbox.specs.recipientResult" maxOccurs="unbounded" minOccurs="0" name="recipients"/>
+    <field maxOccurs="unbounded" minOccurs="0" name="currentAuthenticationIds" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    <structure allow="authenticationId" definition="nabu.frameworks.inbox.specs.recipientResult" maxOccurs="unbounded" minOccurs="0" name="newRecipients"/>
+    <field minOccurs="0" name="archived" type="java.util.Date"/>
+    <field minOccurs="0" name="read" type="java.util.Date"/>
+    <structure collectionName="inboxMessageRecipients" definition="nabu.frameworks.inbox.database.types.inboxMessageRecipient" maxOccurs="unbounded" minOccurs="0" name="recipientsToCreate"/>
+</structure>

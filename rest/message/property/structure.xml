@@ -1,0 +1,1 @@
+<structure allow="name, value" name="parameter" superType="nabu.frameworks.inbox.database.types.inboxMessageProperty"/>

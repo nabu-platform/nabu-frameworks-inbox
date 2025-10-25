@@ -79,12 +79,31 @@
 					<from>result11aedf1f25c24a8dba61e42465923d0b/results[0]</from>
 					<to>recipient</to>
 				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="ba422d74d76443be85fd80cf2a50b98e"
+						serviceId="nabu.utils.Date.now"
+						resultName="result149622603d7748eaab02717c0f389440"
+						temporaryMapping="true"
+						x="145"
+						y="255"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="e76fc6895205437098437a5642ad4f16"
+						fixedValue="false">
+					<from>result149622603d7748eaab02717c0f389440/date</from>
+					<to>date</to>
+				</steps>
 			</steps>
 			<steps xsi:type="be.nabu.libs.services.vm.step.Break"
-					comment="We don't update the read if it is already read"
+					comment="We don't update the read if it is already read. Read can be in the future though so we might want to set it to now"
 					disabled="false"
 					id="0e1aae9d4ea74157826afdc10d52334f"
-					label="!recipient || recipient/read != null"
+					label="!recipient || (recipient/read != null &amp;&amp; recipient/read &lt;= date)"
 					lineNumber="7">
 				<count>2</count>
 			</steps>
@@ -92,23 +111,11 @@
 					disabled="false"
 					id="2ea02c9ac8514023bd547956913ffa3d"
 					lineNumber="8">
-				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-						disabled="false"
-						id="57eada42faf0489b8af1c8a1dd626ffa"
-						serviceId="nabu.utils.Date.now"
-						resultName="result736db9a4e1b7466f9ae4a1df91a7f909"
-						temporaryMapping="true"
-						x="310"
-						y="134"
-						invocationOrder="0"
-						asynchronous="false"
-						recache="false">
-				</steps>
 				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 						disabled="false"
-						id="fa5c221ba4f04378af3f1821d91114a6"
+						id="303357bfea2d4856816228cc92c389bc"
 						fixedValue="false">
-					<from>result736db9a4e1b7466f9ae4a1df91a7f909/date</from>
+					<from>date</from>
 					<to>recipient/read</to>
 				</steps>
 			</steps>

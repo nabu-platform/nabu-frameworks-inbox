@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.cache.service.CacheManager" created="2025-10-21T09:20:22.759+02:00" lastModified="2025-10-21T09:20:27.744+02:00" leaf="true" version="3">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.frameworks.inbox.utils.memoryCache</references>
+    <references>nabu.frameworks.inbox.utils.getDefinitions</references>
+</node>

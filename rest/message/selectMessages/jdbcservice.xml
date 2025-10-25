@@ -4,20 +4,24 @@
 	im.id,
 	im.started,
 	im.stopped,
-	im.state,
+	im.priority,
 	id.name,
 	id.title,
 	id.description,
 	imr.read,
-	imr.archived
+	ids.name,
+	ids.title,
+	ids.description
 from ~inbox_messages im
 	join ~inbox_definitions id on im.inbox_definition_id = id.id
-	left outer join ~inbox_message_recipients imr 
+	join ~inbox_message_recipients imr 
 		on imr.inbox_message_id = im.id 
 		and imr.authentication_id = any(:authenticationId)
 		-- must not be archived
-		and imr.archived is null
-where (imr.id is null 
-		or (im.context_id is null and (im.expires is null or im.expires &gt; current_timestamp)))
-	and (:contextId is null or im.context_id = any(:contextId))</sql>
+		and coalesce(imr.archived, cast('2199-01-01' as date)) &gt; current_timestamp
+	left outer join ~inbox_definition_states ids on ids.id = im.definition_state_id
+where (:contextId is null or im.context_id = any(:contextId))
+	and (:read is null or (:read = true and coalesce(imr.read, cast('2199-01-01' as date)) &lt;= current_timestamp) or (:read = false and coalesce(imr.read, cast('2199-01-01' as date)) &gt; current_timestamp))
+	and (:id is null or im.id = any(:id))
+	and (:inboxDefinitionType is null or id.name = any(:inboxDefinitionType))</sql>
 </jdbcService>

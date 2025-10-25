@@ -1,0 +1,3 @@
+<structure name="property" superType="nabu.utils.types.Property">
+    <field minOccurs="0" name="visible" type="java.lang.Boolean"/>
+</structure>

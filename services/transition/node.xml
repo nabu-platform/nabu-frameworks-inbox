@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-10-21T11:46:17.207+02:00" lastModified="2025-10-21T17:01:36.289+02:00" leaf="true" version="29">
+    <comment>Transition to a new state</comment>
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.frameworks.inbox.crud.inboxMessage.types.output</references>
+    <references>java.util.Date</references>
+    <references>nabu.utils.Date.now</references>
+    <references>nabu.utils.Server.uuid</references>
+    <references>java.util.UUID</references>
+    <references>nabu.frameworks.inbox.utils.property</references>
+    <references>nabu.frameworks.inbox.utils.getDefinitions</references>
+    <references>nabu.frameworks.inbox.database.types.inboxMessageProperty</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessage.services.get</references>
+    <references>nabu.services.jdbc.Services.update</references>
+    <references>nabu.services.jdbc.Services.insert</references>
+    <references>java.lang.String</references>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinitionState</references>
+    <references>nabu.protocols.jdbc.pool.Services.connectionForContext</references>
+    <references>nabu.frameworks.inbox.utils.definition</references>
+</node>

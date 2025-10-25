@@ -3,8 +3,8 @@
     <entries>
         <synchronize>true</synchronize>
         <type>nabu.frameworks.inbox.database.types.inboxDefinition</type>
-        <x>53</x>
-        <y>43</y>
+        <x>159</x>
+        <y>69</y>
     </entries>
     <entries>
         <synchronize>true</synchronize>
@@ -19,8 +19,8 @@
     <entries>
         <synchronize>true</synchronize>
         <type>nabu.frameworks.inbox.database.types.inboxDefinitionLink</type>
-        <x>604</x>
-        <y>23</y>
+        <x>1267</x>
+        <y>90</y>
     </entries>
     <entries>
         <synchronize>true</synchronize>
@@ -30,19 +30,25 @@
     <entries>
         <synchronize>true</synchronize>
         <type>nabu.frameworks.inbox.database.types.inboxMessage</type>
-        <x>232</x>
-        <y>543</y>
+        <x>215</x>
+        <y>476</y>
     </entries>
     <entries>
         <synchronize>true</synchronize>
         <type>nabu.frameworks.inbox.database.types.inboxMessageProperty</type>
-        <x>836</x>
-        <y>440</y>
+        <x>772</x>
+        <y>372</y>
     </entries>
     <entries>
         <synchronize>true</synchronize>
         <type>nabu.frameworks.inbox.database.types.inboxMessageRecipient</type>
-        <x>825</x>
-        <y>738</y>
+        <x>771</x>
+        <y>610</y>
+    </entries>
+    <entries>
+        <synchronize>true</synchronize>
+        <type>nabu.frameworks.inbox.database.types.inboxDefinitionState</type>
+        <x>655</x>
+        <y>123</y>
     </entries>
 </dataModel>

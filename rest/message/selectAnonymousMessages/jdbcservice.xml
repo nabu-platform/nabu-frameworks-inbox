@@ -4,17 +4,23 @@
 	im.id,
 	im.started,
 	im.stopped,
-	im.state,
+	im.priority,
 	id.name,
 	id.title,
 	id.description,
-	imr.read,
-	imr.archived
+	null,
+	ids.name,
+	ids.title,
+	ids.description
 from ~inbox_messages im
 	join ~inbox_definitions id on im.inbox_definition_id = id.id
-	left outer join ~inbox_message_recipients imr on imr.inbox_message_id = im.id 
--- a global message
+	left outer join ~inbox_definition_states ids on ids.id = im.definition_state_id
+	left outer join ~inbox_message_recipients imr on imr.inbox_message_id = im.id
+-- anonymous can only read global messages
 where im.context_id is null 
-	-- that is not yet expired
-	and (im.expires is null or im.expires &gt; current_timestamp)</sql>
+	-- there must not be any subscribers
+	and imr.id is null
+	-- that are not yet stopped
+	and coalesce(im.stopped, cast('2199-01-01' as date)) &gt; current_timestamp
+	and (:id is null or im.id = any(:id))</sql>
 </jdbcService>

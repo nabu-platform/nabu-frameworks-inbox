@@ -1,0 +1,10 @@
+<structure name="pipeline">
+    <structure name="input">
+        <field minOccurs="0" name="connectionId" type="java.lang.String"/>
+    </structure>
+    <structure name="output">
+        <structure definition="nabu.frameworks.inbox.utils.definition" maxOccurs="unbounded" minOccurs="0" name="definitions"/>
+    </structure>
+    <structure collectionName="inboxDefinitionLinks" definition="nabu.frameworks.inbox.database.types.inboxDefinitionLink" maxOccurs="unbounded" minOccurs="0" name="links"/>
+    <structure collectionName="inboxDefinitionStates" definition="nabu.frameworks.inbox.database.types.inboxDefinitionState" maxOccurs="unbounded" minOccurs="0" name="states"/>
+</structure>

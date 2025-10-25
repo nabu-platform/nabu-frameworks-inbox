@@ -1,0 +1,24 @@
+<structure name="pipeline">
+    <structure name="input">
+        <field minOccurs="0" name="connectionId" type="java.lang.String"/>
+        <field name="definition" type="java.lang.String"/>
+        <field minOccurs="0" name="state" type="java.lang.String"/>
+        <field minOccurs="0" name="started" timezone="UTC" type="java.util.Date"/>
+        <field minOccurs="0" name="stopped" timezone="UTC" type="java.util.Date"/>
+        <field minOccurs="0" name="contextId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+        <field comment="If provided, we will not automatically calculate the recipients" maxOccurs="unbounded" minOccurs="0" name="recipientAuthenticationIds" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+        <field comment="the priority of the message, defaults to 0" minOccurs="0" name="priority" type="java.lang.Integer"/>
+        <field comment="Correlate this inbox instance to a particular instance of something else (e.g. a process instance). It is not for security but for grouping purposes." minOccurs="0" name="instanceId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+        <structure definition="nabu.frameworks.inbox.utils.property" maxOccurs="unbounded" minOccurs="0" name="properties"/>
+    </structure>
+    <structure name="output"/>
+    <structure definition="nabu.frameworks.inbox.utils.definition" minOccurs="0" name="definition"/>
+    <structure collectionName="inboxMessages" definition="nabu.frameworks.inbox.database.types.inboxMessage" name="newMessage"/>
+    <structure collectionName="inboxDefinitionStates" definition="nabu.frameworks.inbox.database.types.inboxDefinitionState" minOccurs="0" name="state"/>
+    <field minOccurs="0" name="date" type="java.util.Date"/>
+    <structure allow="authenticationId" definition="nabu.frameworks.inbox.specs.recipientResult" maxOccurs="unbounded" minOccurs="0" name="recipients"/>
+    <field minOccurs="0" name="archived" type="java.util.Date"/>
+    <field minOccurs="0" name="read" type="java.util.Date"/>
+    <structure collectionName="inboxMessageRecipients" definition="nabu.frameworks.inbox.database.types.inboxMessageRecipient" maxOccurs="unbounded" minOccurs="0" name="recipientsToCreate"/>
+    <structure collectionName="inboxMessageProperties" definition="nabu.frameworks.inbox.database.types.inboxMessageProperty" maxOccurs="unbounded" minOccurs="0" name="newMessageProperties"/>
+</structure>

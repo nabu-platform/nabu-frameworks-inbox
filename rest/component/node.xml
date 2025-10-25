@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.web.component.WebComponentManager" created="2025-10-17T12:34:39.061+02:00" lastModified="2025-10-17T12:34:46.274+02:00" leaf="true" version="3">
+<node artifactManager="be.nabu.eai.module.web.component.WebComponentManager" created="2025-10-17T12:34:39.061+02:00" lastModified="2025-10-21T10:34:49.377+02:00" leaf="true" version="4">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
@@ -7,4 +7,5 @@
     <references>nabu.frameworks.inbox.rest.message.list</references>
     <references>nabu.frameworks.inbox.rest.message.read</references>
     <references>nabu.frameworks.inbox.rest.message.archive</references>
+    <references>nabu.frameworks.inbox.rest.message.get</references>
 </node>

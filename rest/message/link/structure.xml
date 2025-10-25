@@ -1,0 +1,3 @@
+<structure allow="name, title, description, icon" name="link" superType="nabu.frameworks.inbox.database.types.inboxDefinitionLink">
+    <field name="link" type="java.lang.String"/>
+</structure>

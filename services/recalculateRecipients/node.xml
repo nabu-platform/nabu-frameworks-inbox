@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-10-21T09:43:10.448+02:00" lastModified="2025-10-21T09:49:50.680+02:00" leaf="true" version="16">
+    <environmentId>ares</environmentId>
+    <hidden>false</hidden>
+    <locked>false</locked>
+    <properties/>
+    <references>nabu.frameworks.inbox.crud.inboxMessage.types.output</references>
+    <references>java.util.Date</references>
+    <references>nabu.frameworks.inbox.database.types.inboxMessageRecipient</references>
+    <references>nabu.utils.Server.uuid</references>
+    <references>java.util.UUID</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessageRecipient.services.list</references>
+    <references>nabu.frameworks.inbox.utils.getDefinitions</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessage.services.get</references>
+    <references>nabu.services.jdbc.Services.insert</references>
+    <references>nabu.frameworks.inbox.specs.calculateRecipients</references>
+    <references>nabu.frameworks.inbox.specs.recipientResult</references>
+    <references>java.lang.String</references>
+    <references>nabu.protocols.jdbc.pool.Services.connectionForContext</references>
+    <references>nabu.frameworks.inbox.utils.definition</references>
+    <references>nabu.frameworks.inbox.crud.inboxMessageRecipient.types.output</references>
+    <references>nabu.utils.Date.incrementDuration</references>
+</node>

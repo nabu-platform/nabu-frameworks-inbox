@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.types.structure.StructureManager" created="2025-09-12T10:10:28.348+02:00" lastModified="2025-10-17T10:15:55.813+02:00" leaf="true" version="13">
+<node artifactManager="be.nabu.eai.module.types.structure.StructureManager" created="2025-09-12T10:10:28.348+02:00" lastModified="2025-10-21T09:57:30.947+02:00" leaf="true" version="16">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
     <properties/>
     <references>java.util.UUID</references>
     <references>java.lang.String</references>
-    <references>java.lang.Long</references>
     <references>be.nabu.libs.types.base.Duration</references>
 </node>

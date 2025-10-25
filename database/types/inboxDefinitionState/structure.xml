@@ -1,0 +1,8 @@
+<structure collectionName="inboxDefinitionStates" name="inboxDefinitionState">
+    <field name="id" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" primaryKey="true" type="java.util.UUID"/>
+    <field foreignKey="nabu.frameworks.inbox.database.types.inboxDefinition:id" name="inboxDefinitionId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    <field name="name" type="java.lang.String"/>
+    <field comment="User facing title" name="title" translatable="true" type="java.lang.String"/>
+    <field minOccurs="0" name="description" translatable="true" type="java.lang.String"/>
+    <field comment="If the state is final, the message is automatically stopped if this is reached" defaultValue="false" name="final" type="java.lang.Boolean"/>
+</structure>

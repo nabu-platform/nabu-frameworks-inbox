@@ -25,6 +25,32 @@
 			<from>result7928c808b90d4e948dae93306bb236c9/token</from>
 			<to>token</to>
 		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="12ae6b529cdd427cb6b43a7c94ed223a"
+				serviceId="nabu.protocols.jdbc.pool.Services.connectionForContext"
+				resultName="result60a1061d5eb940b7860b7b3c41ba4beb"
+				temporaryMapping="true"
+				x="131"
+				y="216"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="c3641e0b73a54e4ab5959d3d4c112738"
+					fixedValue="true">
+				<from>nabu.frameworks.inbox.database.model</from>
+				<to>requiredDependencies[0]</to>
+			</steps>
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+				disabled="false"
+				id="ed54a21c820e473bb4b4780eb2074cc4"
+				fixedValue="false">
+			<from>result60a1061d5eb940b7860b7b3c41ba4beb/connectionId</from>
+			<to>connectionId</to>
+		</steps>
 	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.Switch"
 			disabled="false"
@@ -148,6 +174,13 @@
 					<from>true</from>
 					<to>inlineRowCount</to>
 				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="360b5e518980416597219abb66914c92"
+						fixedValue="false">
+					<from>input/query/id</from>
+					<to>parameters/id</to>
+				</steps>
 			</steps>
 			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 					disabled="false"
@@ -206,6 +239,27 @@
 						fixedValue="false">
 					<from>token/authenticationId</from>
 					<to>parameters/authenticationId[0]</to>
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="f333a346a2834878914ff7a8f18ceb80"
+						fixedValue="false">
+					<from>input/query/read</from>
+					<to>parameters/read</to>
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="8cc8e247faec49c9a9fe32e90909ca0e"
+						fixedValue="false">
+					<from>input/query/contextId</from>
+					<to>parameters/contextId</to>
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+						disabled="false"
+						id="f6122c9a8e2c43b29b343c4b6ce57374"
+						fixedValue="false">
+					<from>input/query/id</from>
+					<to>parameters/id</to>
 				</steps>
 			</steps>
 			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
@@ -289,5 +343,66 @@
 				<to>output/content/page</to>
 			</steps>
 		</steps>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			comment="Get all visible properties"
+			disabled="false"
+			id="a5cd6bb8d1b8479db6f8f4e7d191091b"
+			label="output/content/messages"
+			lineNumber="6">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="51565487126f4b21aef6b097240bcefa"
+				serviceId="nabu.frameworks.inbox.crud.inboxMessageProperty.services.list"
+				resultName="result9d9b239bab2c4c92b85bbbdb75d042fb"
+				temporaryMapping="true"
+				x="229"
+				y="150"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="0b37383240c34595a201e6c3775c3055"
+					fixedValue="false">
+				<from>output/content/messages/id</from>
+				<to>filter/inboxMessageId</to>
+			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="9e31801bcc934ceda39f782eccf1bdfa"
+					fixedValue="true">
+				<from>true</from>
+				<to>filter/visible</to>
+			</steps>
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+				disabled="false"
+				id="cb0d881ea92848ac89aa3c5e36ecddc0"
+				fixedValue="false">
+			<from>result9d9b239bab2c4c92b85bbbdb75d042fb/results</from>
+			<to>properties</to>
+		</steps>
+	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.For"
+			disabled="false"
+			id="20c1396b84f044f8ba98beff042ef3d5"
+			label="properties"
+			lineNumber="7"
+			variable="message">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+				disabled="false"
+				id="392f48d9a7f344f1847ecd9615d1f091"
+				lineNumber="8">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="51b7604ff6794d2f9d64fcd8003b0fb4"
+					mask="true"
+					fixedValue="false">
+				<from>properties[inboxMessageId == /message/id]</from>
+				<to>output/content/messages[0]/properties</to>
+			</steps>
+		</steps>
+		<query>output/content/messages</query>
 	</steps>
 </sequence>

@@ -1,2 +1,0 @@
-This (re)calculates the recipients for "ongoing" messages, they are not recalculated for finished messages.
-Note that "global" messages are never precalculated, they are always shown.
