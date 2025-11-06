@@ -2,8 +2,11 @@
     <structure name="input">
         <field minOccurs="0" name="connectionId" type="java.lang.String"/>
         <field maxOccurs="unbounded" minOccurs="0" name="inboxMessageIds" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+        <field minOccurs="0" name="archived" type="java.util.Date"/>
     </structure>
     <structure name="output"/>
     <structure collectionName="inboxMessages" definition="nabu.frameworks.inbox.crud.inboxMessage.types.output" enricher="nabu.frameworks.inbox.crud.inboxMessage.services.list" maxOccurs="unbounded" minOccurs="0" name="messages" persister="nabu.frameworks.inbox.crud.inboxMessage.batch.updateAll"/>
     <field minOccurs="0" name="now" type="java.util.Date"/>
+    <structure collectionName="inboxDefinitions" definition="nabu.frameworks.inbox.crud.inboxDefinition.types.output" enricher="nabu.frameworks.inbox.crud.inboxDefinition.services.list" maxOccurs="unbounded" minOccurs="0" name="definitions" persister="nabu.frameworks.inbox.crud.inboxDefinition.batch.updateAll"/>
+    <structure collectionName="inboxDefinitions" definition="nabu.frameworks.inbox.crud.inboxDefinition.types.output" enricher="nabu.frameworks.inbox.crud.inboxDefinition.services.list" minOccurs="0" name="definition" persister="nabu.frameworks.inbox.crud.inboxDefinition.batch.updateAll"/>
 </structure>

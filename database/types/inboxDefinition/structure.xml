@@ -5,7 +5,7 @@
     <field minOccurs="0" name="description" translatable="true" type="java.lang.String"/>
     <field comment="The permission needed on the ownerid context to view this." minOccurs="0" name="permission" type="java.lang.String"/>
     <field comment="If filled in, this prefills the &quot;read&quot; (based on the started). After this time it is no longer flagged as &quot;new&quot; for the user." minOccurs="0" name="expires" type="be.nabu.libs.types.base.Duration"/>
-    <field comment="This prefills the &quot;archived&quot; which will automatically remove the message from the inboxes of the users (based on the started)" minOccurs="0" name="archived" type="be.nabu.libs.types.base.Duration"/>
+    <field comment="This prefills the &quot;archived&quot; which will automatically remove the message from the inboxes of the users (based on the stopped)" minOccurs="0" name="archived" type="be.nabu.libs.types.base.Duration"/>
     <field comment="This can automatically fill in the stopped if no explicit stopped is filled in" minOccurs="0" name="due" type="be.nabu.libs.types.base.Duration"/>
     <field comment="If no recipients are provided, this service is used to calculate which ones to set. This is the specification: nabu.frameworks.inbox.specs.calculateRecipients" minOccurs="0" name="calculateRecipientsService" type="java.lang.String"/>
 </structure>

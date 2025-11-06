@@ -57,11 +57,18 @@
 				<from>input/inboxMessageId</from>
 				<to>inboxMessageIds[0]</to>
 			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="46b585abe0234f9ea08bf9fc18ee519f"
+					fixedValue="false">
+				<from>input/archived</from>
+				<to>archived</to>
+			</steps>
 		</steps>
 	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
 			comment="Get all the recipients that are not yet archived (or archived in the future)"
-			disabled="false"
+			disabled="true"
 			id="96c0e80d639a4db4a19202d522fedf7e"
 			lineNumber="4">
 		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
@@ -92,7 +99,7 @@
 		</steps>
 	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.For"
-			disabled="false"
+			disabled="true"
 			id="53ef21b1053b49dc9343768092fcf66c"
 			lineNumber="5"
 			variable="recipient">
@@ -111,7 +118,7 @@
 		<query>recipients</query>
 	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
-			disabled="false"
+			disabled="true"
 			id="2def663ca87140f896cba52d4d0a08e8"
 			label="recipients"
 			lineNumber="7">

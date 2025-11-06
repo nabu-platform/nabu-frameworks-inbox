@@ -93,24 +93,81 @@
 			lineNumber="6">
 		<count>1</count>
 	</steps>
+	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			comment="Get the message definitions"
+			disabled="false"
+			id="c99620997c9c4e70b4c34309e26e6d8f"
+			lineNumber="7">
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="3bf1ea4956a54a61b12fb88833f00ef1"
+				serviceId="nabu.frameworks.inbox.crud.inboxDefinition.services.list"
+				resultName="result8bc1c8aea56e463ca12c6aa9bea53641"
+				temporaryMapping="true"
+				x="374"
+				y="116"
+				invocationOrder="1"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="7bc5cb0928774b2795017e0207e2e02e"
+					fixedValue="false">
+				<from>result44c028bd398445d2816c6c7ee5525b0f/list</from>
+				<to>filter/id</to>
+			</steps>
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+				disabled="false"
+				id="2be9936e56fa4b79be6c9000b3731b9e"
+				serviceId="nabu.utils.List.unique"
+				resultName="result44c028bd398445d2816c6c7ee5525b0f"
+				temporaryMapping="true"
+				x="57"
+				y="80"
+				invocationOrder="0"
+				asynchronous="false"
+				recache="false">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="42f0fc6acc7a4befb1f011a96db957ce"
+					fixedValue="false">
+				<from>messages/inboxDefinitionId</from>
+				<to>list</to>
+			</steps>
+		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+				disabled="false"
+				id="c9cd4ea36ad24cedb386a06aea3e0d3c"
+				fixedValue="false">
+			<from>result8bc1c8aea56e463ca12c6aa9bea53641/results</from>
+			<to>definitions</to>
+		</steps>
+	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.For"
 			disabled="false"
 			id="5ea8cfdffdff4f1ca46282781eb83f2e"
-			lineNumber="7"
+			lineNumber="8"
 			variable="message">
-		<steps xsi:type="be.nabu.libs.services.vm.step.Break"
+		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+				comment="Get the definition"
 				disabled="false"
-				id="e465655f9f5644dab7332d533488b5e0"
-				label="message/stopped != null"
-				lineNumber="8">
-			<count>1</count>
-			<continueExecution>true</continueExecution>
+				id="ef1fef5bd3cd4bc190be2067a3518717"
+				lineNumber="9">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+					disabled="false"
+					id="4b7a0c304ec84af595298a27cd2c335f"
+					fixedValue="false">
+				<from>definitions[id == /message/inboxDefinitionId]</from>
+				<to>definition</to>
+			</steps>
 		</steps>
 		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
 				comment="Map stopped"
 				disabled="false"
 				id="64c88373ea474374b5d490a1144db73d"
-				lineNumber="9">
+				label="message/stopped == null || message/stopped &gt; now"
+				lineNumber="10">
 			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 					disabled="false"
 					id="3142ed4d08474713b62c7cd7e9014a06"
@@ -126,12 +183,109 @@
 				<to>message/modified</to>
 			</steps>
 		</steps>
+		<steps xsi:type="be.nabu.libs.services.vm.step.Switch"
+				disabled="false"
+				id="aa4e7386a58c45a0a87c73731654c757"
+				lineNumber="11">
+			<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+					comment="Update the archived"
+					disabled="false"
+					id="04aa20ccbab642ea9a14060a9a5f2f68"
+					label="definition/archived != null"
+					lineNumber="12">
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="9ac6cc927103405faa6beb089b59eaa5"
+						serviceId="nabu.utils.Date.incrementDuration"
+						resultName="result8d5b7cf65db941fa8dfe9cb6df9591c6"
+						temporaryMapping="true"
+						x="125"
+						y="105"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="b5c98cc43e094f4794a3570fca142b6b"
+							fixedValue="false">
+						<from>message/stopped</from>
+						<to>start</to>
+					</steps>
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="be526c7813e04201a1eaed567803c3b6"
+							fixedValue="false">
+						<from>definition/archived</from>
+						<to>duration</to>
+					</steps>
+				</steps>
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="23f0002194e84e0b8875bbbc1e693e91"
+						serviceId="nabu.frameworks.inbox.utils.updateArchived"
+						resultName="result71a44871d5e14749be90455ecb6f1722"
+						temporaryMapping="true"
+						x="363"
+						y="229"
+						invocationOrder="1"
+						asynchronous="false"
+						recache="false">
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="bce8bbb13b8b44209b92ab21e1049ae7"
+							fixedValue="false">
+						<from>result8d5b7cf65db941fa8dfe9cb6df9591c6/date</from>
+						<to>parameters[0]/archived</to>
+					</steps>
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="cb5b901866674852bbfd7d8ff8e38396"
+							fixedValue="false">
+						<from>message/id</from>
+						<to>parameters[0]/inboxMessageId[0]</to>
+					</steps>
+				</steps>
+			</steps>
+			<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+					comment="Update the archived"
+					disabled="false"
+					id="d5627bd6236645d4a4de4f8a7d45b58f"
+					label="input/archived != null"
+					lineNumber="13">
+				<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
+						disabled="false"
+						id="08353e1068eb4923ba4a36fc3b6f7ee0"
+						serviceId="nabu.frameworks.inbox.utils.updateArchived"
+						resultName="result71a44871d5e14749be90455ecb6f1722"
+						temporaryMapping="true"
+						x="144"
+						y="24"
+						invocationOrder="0"
+						asynchronous="false"
+						recache="false">
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="be3459f5934a411f85b79386903782bc"
+							fixedValue="false">
+						<from>message/id</from>
+						<to>parameters[0]/inboxMessageId[0]</to>
+					</steps>
+					<steps xsi:type="be.nabu.libs.services.vm.step.Link"
+							disabled="false"
+							id="fc793fc1f7af4c598280de07f66b0114"
+							fixedValue="false">
+						<from>input/archived</from>
+						<to>parameters[0]/archived</to>
+					</steps>
+				</steps>
+			</steps>
+		</steps>
 		<query>messages</query>
 	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
 			disabled="false"
 			id="fbf15ed2051b430d8aca8e5139872458"
-			lineNumber="10">
+			lineNumber="14">
 		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
 				disabled="false"
 				id="72faf91ee1f94b36b8f7177cae149178"

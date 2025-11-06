@@ -577,7 +577,7 @@
 		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
 				disabled="false"
 				id="74eec5f9145545cd9c846117573be154"
-				label="definition/archived != null"
+				label="definition/archived != null &amp;&amp; newMessage/stopped != null"
 				lineNumber="21">
 			<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
 					disabled="false"
@@ -599,9 +599,9 @@
 				</steps>
 				<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 						disabled="false"
-						id="07c73642ad1649b0b9b1844cd44e585e"
+						id="9c014e4e32034d96be7dd5dce446f532"
 						fixedValue="false">
-					<from>newMessage/started</from>
+					<from>newMessage/stopped</from>
 					<to>start</to>
 				</steps>
 			</steps>

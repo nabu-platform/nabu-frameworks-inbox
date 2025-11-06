@@ -235,7 +235,7 @@
 	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
 			disabled="false"
 			id="74eec5f9145545cd9c846117573be154"
-			label="definition/archived != null"
+			label="definition/archived != null &amp;&amp; inboxMessage/stopped != null"
 			lineNumber="12">
 		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
 				disabled="false"
@@ -257,9 +257,9 @@
 			</steps>
 			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 					disabled="false"
-					id="07c73642ad1649b0b9b1844cd44e585e"
+					id="d99f1c7e120d4aceae960acb16436add"
 					fixedValue="false">
-				<from>newMessage/started</from>
+				<from>inboxMessage/stopped</from>
 				<to>start</to>
 			</steps>
 		</steps>
@@ -272,6 +272,7 @@
 		</steps>
 	</steps>
 	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
+			comment="Base it on when the user was added, not the actual started."
 			disabled="false"
 			id="1bcbea9167ab47ca9ee0cd7e496977d1"
 			label="definition/expires != null"
@@ -287,13 +288,6 @@
 				invocationOrder="0"
 				asynchronous="false"
 				recache="false">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="19e02784ca5f481cafd6bf599d6a9eb4"
-					fixedValue="false">
-				<from>newMessage/started</from>
-				<to>start</to>
-			</steps>
 			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
 					disabled="false"
 					id="270ee80290134f89ae5fcbd897d6fc9c"
