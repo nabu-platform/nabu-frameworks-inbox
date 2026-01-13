@@ -7,4 +7,5 @@
     </structure>
     <structure collectionName="inboxDefinitionLinks" definition="nabu.frameworks.inbox.database.types.inboxDefinitionLink" maxOccurs="unbounded" minOccurs="0" name="links"/>
     <structure collectionName="inboxDefinitionStates" definition="nabu.frameworks.inbox.database.types.inboxDefinitionState" maxOccurs="unbounded" minOccurs="0" name="states"/>
+    <structure collectionName="inboxDefinitionTriggers" definition="nabu.frameworks.inbox.crud.inboxDefinitionTrigger.types.output" enricher="nabu.frameworks.inbox.crud.inboxDefinitionTrigger.services.list" maxOccurs="unbounded" minOccurs="0" name="triggers" persister="nabu.frameworks.inbox.crud.inboxDefinitionTrigger.batch.updateAll"/>
 </structure>

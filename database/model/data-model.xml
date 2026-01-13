@@ -51,4 +51,15 @@
         <x>655</x>
         <y>123</y>
     </entries>
+    <entries>
+        <synchronize>true</synchronize>
+        <x>1308</x>
+        <y>376</y>
+    </entries>
+    <entries>
+        <synchronize>true</synchronize>
+        <type>nabu.frameworks.inbox.database.types.inboxDefinitionTrigger</type>
+        <x>1329</x>
+        <y>383</y>
+    </entries>
 </dataModel>

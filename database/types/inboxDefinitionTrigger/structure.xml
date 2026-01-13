@@ -1,0 +1,12 @@
+<structure collectionName="inboxDefinitionTriggers" name="inboxDefinitionTrigger">
+    <field name="id" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" primaryKey="true" type="java.util.UUID"/>
+    <field name="created" timezone="UTC" type="java.util.Date"/>
+    <field name="modified" timezone="UTC" type="java.util.Date"/>
+    <field name="name" type="java.lang.String"/>
+    <field foreignKey="nabu.frameworks.inbox.database.types.inboxDefinition:id" name="inboxDefinitionId" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{32}" type="java.util.UUID"/>
+    <field comment="service, event,..." name="triggerType" type="java.lang.String"/>
+    <field comment="An identifier for the type (e.g. service id)" name="triggerId" type="java.lang.String"/>
+    <field comment="You can set a condition to determine whether a particular instance should be used or not" minOccurs="0" name="condition" type="java.lang.String"/>
+    <field comment="The query to determine the context id(s) that are affected" minOccurs="0" name="contextIdQuery" type="java.lang.String"/>
+    <field comment="The query to determine the instance id(s) that are affected" minOccurs="0" name="instanceIdQuery" type="java.lang.String"/>
+</structure>

@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-10-21T09:15:25.439+02:00" lastModified="2025-10-21T16:01:57.759+02:00" leaf="true" version="9">
+<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-10-21T09:15:25.439+02:00" lastModified="2025-12-02T13:29:59.452+01:00" leaf="true" version="11">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
     <properties/>
     <references>nabu.frameworks.inbox.database.types.inboxDefinitionLink</references>
+    <references>nabu.frameworks.inbox.crud.inboxDefinitionTrigger.types.output</references>
     <references>nabu.frameworks.inbox.crud.inboxDefinitionState.services.list</references>
     <references>java.lang.String</references>
     <references>nabu.frameworks.inbox.database.types.inboxDefinitionState</references>
     <references>nabu.frameworks.inbox.utils.definition</references>
     <references>nabu.frameworks.inbox.crud.inboxDefinitionLink.services.list</references>
+    <references>nabu.frameworks.inbox.crud.inboxDefinitionTrigger.services.list</references>
     <references>nabu.frameworks.inbox.crud.inboxDefinition.services.list</references>
 </node>

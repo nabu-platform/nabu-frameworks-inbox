@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-11-04T10:51:23.195+01:00" lastModified="2025-11-04T10:53:49.813+01:00" leaf="true" version="4">
+<node artifactManager="be.nabu.eai.module.services.vm.VMServiceManager" created="2025-11-04T10:51:23.195+01:00" lastModified="2025-12-02T13:47:16.372+01:00" leaf="true" version="6">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
     <properties/>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinitionTrigger</references>
     <references>nabu.frameworks.inbox.database.types.inboxDefinition</references>
     <references>nabu.services.jdbc.Services.merge</references>
     <references>java.lang.String</references>

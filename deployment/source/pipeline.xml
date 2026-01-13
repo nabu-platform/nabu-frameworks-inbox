@@ -6,5 +6,6 @@
         <field name="connectionId" type="java.lang.String"/>
         <structure collectionName="inboxDefinitions" definition="nabu.frameworks.inbox.database.types.inboxDefinition" maxOccurs="unbounded" minOccurs="0" name="definitions"/>
         <structure collectionName="inboxDefinitionStates" definition="nabu.frameworks.inbox.database.types.inboxDefinitionState" maxOccurs="unbounded" minOccurs="0" name="states"/>
+        <structure collectionName="inboxDefinitionTriggers" definition="nabu.frameworks.inbox.database.types.inboxDefinitionTrigger" maxOccurs="unbounded" minOccurs="0" name="triggers"/>
     </structure>
 </structure>

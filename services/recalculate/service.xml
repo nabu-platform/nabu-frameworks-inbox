@@ -1,0 +1,65 @@
+<sequence id="83c8f69f5a8a4c9287095586aa99e41c">
+	<break id="7aef713404d744b0993bc5661e714841"
+		comment="Must provide something"
+		label="input/inboxMessageIds == null &amp;&amp; input/instanceIds == null &amp;&amp; input/contextIds == null">
+		<count>1</count>
+	</break>
+	<map id="20af45e68e084fe0b16cff1c78466130"
+		comment="Get impacted messages">
+		<invoke id="98609e62f4df493daf624946034fb235"
+			resultName="result98609e62f4df493daf624946034fb235"
+			serviceId="nabu.frameworks.inbox.crud.inboxMessage.services.list"
+			x="226"
+			y="61">
+			<link id="76d19101f16946e19793460415c00b79">
+				<from>input/connectionId</from>
+				<to>connectionId</to>
+			</link>
+			<link id="c34369def7e2458799f995c09397e1ea">
+				<from>input/instanceIds</from>
+				<to>filter/instanceId</to>
+			</link>
+			<link id="24fbd4adf27d42aeaddd74286dbd32a0"
+				fixedValue="true">
+				<from>true</from>
+				<to>filter/active</to>
+			</link>
+			<link id="97101f9cd47c4effb30fdaf8d6d5962e">
+				<from>input/contextIds</from>
+				<to>filter/contextId</to>
+			</link>
+			<link id="3bc03f3bd1a44f30bf80bfbc568d631b">
+				<from>input/inboxMessageIds</from>
+				<to>filter/id</to>
+			</link>
+			<link id="66f330e5a59340e7813f702776ec749f">
+				<from>input/inboxDefinitionIds</from>
+				<to>filter/inboxDefinitionId</to>
+			</link>
+		</invoke>
+		<link id="17ff139d54a64d7088f9b0a14772626e">
+			<from>result98609e62f4df493daf624946034fb235/results</from>
+			<to>messages</to>
+		</link>
+	</map>
+	<for id="4616b2750caf4b42a5d286d9480e99c7"
+		variable="message">
+		<map id="0261b57ef18248569db44e6b96a63793">
+			<invoke id="13b3d53ca61541e89a919451ca43f50f"
+				resultName="result13b3d53ca61541e89a919451ca43f50f"
+				serviceId="nabu.frameworks.inbox.utils.recalculateRecipients"
+				x="215"
+				y="39">
+				<link id="e3ce282d43054496a45944a473c59bfb">
+					<from>message/id</from>
+					<to>inboxMessageId</to>
+				</link>
+				<link id="75f10fd230c644a6b5c3e4583b0acd83">
+					<from>input/connectionId</from>
+					<to>connectionId</to>
+				</link>
+			</invoke>
+		</map>
+		<query>messages</query>
+	</for>
+</sequence>

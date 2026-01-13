@@ -1,3 +1,3 @@
 <jdbcService xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	<sql>update ~inbox_message_recipients imr set archived = :archived where archived is null or archived &gt; :archived and inbox_message_id = any(:inboxMessageId)</sql>
+	<sql>update ~inbox_message_recipients imr set archived = :archived where (archived is null or archived &gt; :archived) and inbox_message_id = any(:inboxMessageId)</sql>
 </jdbcService>

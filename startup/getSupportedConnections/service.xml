@@ -1,0 +1,47 @@
+<sequence id="6d1f5bca532a45689e88991a5c1864f8">
+	<map id="ab3ed2c8-2c83-4e63-825d-1a02882a5c38">
+		<invoke id="6959b049-cfef-4e9b-b39f-9626ab72b362"
+			resultName="result90612c9329024397994c9bd9eb218846"
+			serviceId="nabu.utils.reflection.Node.dependencies"
+			x="83"
+			y="23">
+			<link id="4987f55b-e70e-47c7-81ba-74c1fa1206e4"
+				fixedValue="true">
+				<from>nabu.frameworks.inbox.database.model</from>
+				<to>id</to>
+			</link>
+		</invoke>
+		<link id="9b72fbce2e1b477a921834f4c97d3eb5">
+			<from>result90612c9329024397994c9bd9eb218846/nodes[artifactClass == "be.nabu.eai.module.jdbc.pool.JDBCPoolArtifact"]/id</from>
+			<to>connectionIds</to>
+		</link>
+	</map>
+	<for id="3a756e78c64b41c8942048c02ff9954c"
+		into="output/connectionIds"
+		variable="connectionId">
+		<map id="10f8bf2bf77a4017b9db72bbd7a7dea5">
+			<invoke id="17cc84eea1c1488fb0419e3ee1c7a5f8"
+				resultName="result87b78bc92afd46ee888950f4a2718603"
+				serviceId="nabu.protocols.jdbc.pool.Services.information"
+				x="100"
+				y="88">
+				<link id="75255ec3b37d4f59ac97468a49270d88">
+					<from>connectionId</from>
+					<to>jdbcPoolId</to>
+				</link>
+			</invoke>
+			<link id="17ae5eb78a6545399bea29ee5ca5367e">
+				<from>result87b78bc92afd46ee888950f4a2718603/information</from>
+				<to>information</to>
+			</link>
+		</map>
+		<map id="e41db9b798ae479e90fea9e9265eaaad"
+			label="!information/proxy">
+			<link id="bd8ef66074d149248ab088013c3384a4">
+				<from>connectionId</from>
+				<to>output/connectionIds[0]</to>
+			</link>
+		</map>
+		<query>connectionIds</query>
+	</for>
+</sequence>

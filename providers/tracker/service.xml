@@ -1,0 +1,152 @@
+<sequence id="37ddc0b0ed074b7ba23718f34835dd27">
+	<break id="9a54e127a74c454d83990d6bf40b96af"
+		comment="Only interested in the end?"
+		label="input/stopped == null">
+		<count>1</count>
+	</break>
+	<map id="8adce1d6637f4ade83ba8296568980eb"
+		comment="Connection based on root service context. Check description for more info">
+		<invoke id="1493b7b7f64d4057a16ab570d001eaee"
+			invocationOrder="1"
+			resultName="resultbe1a6154ad474e8b82d10448aa639a50"
+			serviceId="nabu.protocols.jdbc.pool.Services.connectionForContext"
+			x="144"
+			y="59">
+			<link id="290331eb4b25416791f8e281a83ae1e0"
+				fixedValue="true">
+				<from>nabu.frameworks.inbox</from>
+				<to>context</to>
+			</link>
+			<link id="56d360e7ca7945799c0af7ac2c0ad192"
+				fixedValue="true">
+				<from>nabu.frameworks.inbox.database.model</from>
+				<to>requiredDependencies[0]</to>
+			</link>
+		</invoke>
+		<link id="0c8cd2de1afa47ee90af0c005e24a016">
+			<from>resultbe1a6154ad474e8b82d10448aa639a50/connectionId</from>
+			<to>serviceContextConnectionId</to>
+		</link>
+	</map>
+	<break id="cf240cdfc4854f5bac89903cd61657ff"
+		comment="The current database context is not interested"
+		label="serviceContextConnectionId == null">
+		<count>1</count>
+	</break>
+	<map id="c69b9986981841a7a75e1d7db26c1f8e">
+		<invoke id="1751163289664a0bace749b4fb5b5dfd"
+			resultName="result1751163289664a0bace749b4fb5b5dfd"
+			serviceId="nabu.frameworks.inbox.utils.getDefinitions"
+			x="146"
+			y="200">
+			<link id="35dcd56f2d694b6b80f14e595ffe0d00">
+				<from>serviceContextConnectionId</from>
+				<to>connectionId</to>
+			</link>
+		</invoke>
+		<link id="9c239047fa4949cc9413c293c109f36c">
+			<from>result1751163289664a0bace749b4fb5b5dfd/definitions/triggers[triggerId == /input/name]</from>
+			<to>triggers</to>
+		</link>
+		<link id="6d98fe5d9f804ba5af462e2346652b8a">
+			<from>result1751163289664a0bace749b4fb5b5dfd/definitions</from>
+			<to>definitions</to>
+		</link>
+	</map>
+	<break id="a40118cf898e479f98b5e95db205ef91"
+		comment="No triggers found, shouldn't happen?"
+		label="!triggers">
+		<count>1</count>
+	</break>
+	<map id="3befcc33d64046878da1acd5d3b4d6f7">
+		<invoke id="5ba194f2b7d14919892a6f283239443f"
+			resultName="result5ba194f2b7d14919892a6f283239443f"
+			serviceId="nabu.utils.Runtime.getPipeline"
+			x="142"
+			y="48">
+			<link id="e0b1007871fe4f419bb7c7210b0174dc">
+				<from>input/name</from>
+				<to>serviceId</to>
+			</link>
+		</invoke>
+		<link id="54429c3e9f2446988d75379d87500bfa">
+			<from>result5ba194f2b7d14919892a6f283239443f/pipeline</from>
+			<to>pipeline</to>
+		</link>
+	</map>
+	<for id="9bde1a984c3d40fe9ce2177857aabe5e"
+		variable="trigger">
+		<map id="ce550df9be4048a2a61082facd362e40"
+			label="trigger/contextIdQuery != null">
+			<invoke id="ec1a8eaed08a47d0a2b6e07d1eddbf70"
+				resultName="resultec1a8eaed08a47d0a2b6e07d1eddbf70"
+				serviceId="nabu.services.glue.Services.evaluate"
+				x="174"
+				y="76">
+				<link id="384a035e1d304185b80252f0dbb1744c">
+					<from>trigger/contextIdQuery</from>
+					<to>rule</to>
+				</link>
+				<link id="0181e95a7d7149b2bec10511741f18e0">
+					<from>pipeline</from>
+					<to>context[0]</to>
+				</link>
+			</invoke>
+			<link id="e24b9ab460124d5e88198dcf80c9439e">
+				<from>resultec1a8eaed08a47d0a2b6e07d1eddbf70/response</from>
+				<to>contextIds</to>
+			</link>
+		</map>
+		<map id="fe7eca66749a4513856fb31ef71bf438"
+			label="trigger/instanceIdQuery != null">
+			<invoke id="96ac33b4ef134a0baf96986f39653223"
+				resultName="resultec1a8eaed08a47d0a2b6e07d1eddbf70"
+				serviceId="nabu.services.glue.Services.evaluate"
+				x="174"
+				y="76">
+				<link id="2344e4b4cd81422399e2f1baf6eeaefd">
+					<from>pipeline</from>
+					<to>context[0]</to>
+				</link>
+				<link id="1309794bc8fb4aa3a139916f40459639">
+					<from>trigger/instanceIdQuery</from>
+					<to>rule</to>
+				</link>
+			</invoke>
+			<link id="4315534945684517af9317ca93b8ccf5">
+				<from>resultec1a8eaed08a47d0a2b6e07d1eddbf70/response</from>
+				<to>instanceIds</to>
+			</link>
+		</map>
+		<map id="06eb16b8b05e41e6a66958e8d2e93154"
+			label="contextIds != null || instanceIds != null">
+			<invoke id="1044177c9f8d40bcb8bd8bdd9dea21c2"
+				resultName="result1044177c9f8d40bcb8bd8bdd9dea21c2"
+				serviceId="nabu.frameworks.inbox.services.recalculate"
+				x="286"
+				y="90">
+				<link id="1a4816974160451a85b08ad11d6c07dd">
+					<from>serviceContextConnectionId</from>
+					<to>connectionId</to>
+				</link>
+				<link id="98e193d56ef1483c93aa957756721a75">
+					<from>contextIds</from>
+					<to>contextIds</to>
+				</link>
+				<link id="074b9d9ca6c74559a5c581a9432ba5f1">
+					<from>instanceIds</from>
+					<to>instanceIds</to>
+				</link>
+				<link id="a77b7c61b0914628ac5801b242a72e7b">
+					<from>trigger/inboxDefinitionId</from>
+					<to>inboxDefinitionIds[0]</to>
+				</link>
+			</invoke>
+			<drop id="5fbcb0984ee442c3905c57c381d72086"
+				path="instanceIds[0]"/>
+			<drop id="04cb625f977e4e93b9f408840905a670"
+				path="contextIds[0]"/>
+		</map>
+		<query>triggers</query>
+	</for>
+</sequence>

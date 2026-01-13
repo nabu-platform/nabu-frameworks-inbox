@@ -1,135 +1,94 @@
-<sequence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-		disabled="false"
-		id="5563f40bdd744160b33945c934e2ecb0"
-		lineNumber="1">
-	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
-			disabled="false"
-			id="275bd1fff27e452c90cd94c607be15e9"
-			lineNumber="2">
-		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-				disabled="false"
-				id="cad12a3403364e67973a2ddf48e6ce82"
-				serviceId="nabu.frameworks.inbox.crud.inboxDefinition.services.list"
-				resultName="result96265b59ac944626bd00e8088dafc24d"
-				temporaryMapping="true"
-				x="129"
-				y="78"
-				invocationOrder="0"
-				asynchronous="false"
-				recache="false">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="a6459b8894cb42f69b04beb3cc015c51"
-					fixedValue="false">
+<sequence id="5563f40bdd744160b33945c934e2ecb0">
+	<map id="275bd1fff27e452c90cd94c607be15e9">
+		<invoke id="cad12a3403364e67973a2ddf48e6ce82"
+			resultName="result96265b59ac944626bd00e8088dafc24d"
+			serviceId="nabu.frameworks.inbox.crud.inboxDefinition.services.list"
+			x="129"
+			y="78">
+			<link id="a6459b8894cb42f69b04beb3cc015c51">
 				<from>input/connectionId</from>
 				<to>connectionId</to>
-			</steps>
-		</steps>
-		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-				disabled="false"
-				id="fea472a720eb4066bbe23e36a3862458"
-				mask="true"
-				fixedValue="false">
+			</link>
+		</invoke>
+		<link id="fea472a720eb4066bbe23e36a3862458"
+			mask="true">
 			<from>result96265b59ac944626bd00e8088dafc24d/results</from>
 			<to>output/definitions</to>
-		</steps>
-	</steps>
-	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
-			disabled="false"
-			id="c0e03f20d54d435ab13f80d9b3764900"
-			label="output/definitions"
-			lineNumber="3">
-		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-				disabled="false"
-				id="5aeac32bf25a4738ae4edbeca61efb69"
-				serviceId="nabu.frameworks.inbox.crud.inboxDefinitionLink.services.list"
-				resultName="result8667d3f700af4f3282bba28b86f33271"
-				temporaryMapping="true"
-				x="33"
-				y="29"
-				invocationOrder="0"
-				asynchronous="false"
-				recache="false">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="4466b722cf6242db889ae07abee31b8b"
-					fixedValue="false">
+		</link>
+	</map>
+	<map id="c0e03f20d54d435ab13f80d9b3764900"
+		label="output/definitions">
+		<invoke id="5aeac32bf25a4738ae4edbeca61efb69"
+			resultName="result8667d3f700af4f3282bba28b86f33271"
+			serviceId="nabu.frameworks.inbox.crud.inboxDefinitionLink.services.list"
+			x="33"
+			y="29">
+			<link id="4466b722cf6242db889ae07abee31b8b">
 				<from>input/connectionId</from>
 				<to>connectionId</to>
-			</steps>
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="6581f2cc14be4226850bdb96526f69f8"
-					fixedValue="false">
+			</link>
+			<link id="6581f2cc14be4226850bdb96526f69f8">
 				<from>output/definitions/id</from>
 				<to>filter/inboxDefinitionId</to>
-			</steps>
-		</steps>
-		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-				disabled="false"
-				id="819ab14b31884b97b09456f72b10fa83"
-				serviceId="nabu.frameworks.inbox.crud.inboxDefinitionState.services.list"
-				resultName="resulte4e6e3e377a34ae88bcbd805c7d2949e"
-				temporaryMapping="true"
-				x="302"
-				y="260"
-				invocationOrder="0"
-				asynchronous="false"
-				recache="false">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="72770d8823bd449a87db5db01345245a"
-					fixedValue="false">
+			</link>
+		</invoke>
+		<invoke id="819ab14b31884b97b09456f72b10fa83"
+			resultName="resulte4e6e3e377a34ae88bcbd805c7d2949e"
+			serviceId="nabu.frameworks.inbox.crud.inboxDefinitionState.services.list"
+			x="77"
+			y="122">
+			<link id="72770d8823bd449a87db5db01345245a">
 				<from>input/connectionId</from>
 				<to>connectionId</to>
-			</steps>
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="11d88e1587d646adb15ac3083e0ca042"
-					fixedValue="false">
+			</link>
+			<link id="11d88e1587d646adb15ac3083e0ca042">
 				<from>output/definitions/id</from>
 				<to>filter/inboxDefinitionId</to>
-			</steps>
-		</steps>
-		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-				disabled="false"
-				id="eafc5a1b1d07450cb51826fdd99e73ec"
-				fixedValue="false">
+			</link>
+		</invoke>
+		<link id="eafc5a1b1d07450cb51826fdd99e73ec">
 			<from>result8667d3f700af4f3282bba28b86f33271/results</from>
 			<to>links</to>
-		</steps>
-		<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-				disabled="false"
-				id="e26ee25d227b407090137e8cdb666bd2"
-				fixedValue="false">
+		</link>
+		<link id="e26ee25d227b407090137e8cdb666bd2">
 			<from>resulte4e6e3e377a34ae88bcbd805c7d2949e/results</from>
 			<to>states</to>
-		</steps>
-	</steps>
-	<steps xsi:type="be.nabu.libs.services.vm.step.For"
-			disabled="false"
-			id="d83ba2e934fd49dc87ad7499b4197a75"
-			lineNumber="4"
-			variable="definition">
-		<steps xsi:type="be.nabu.libs.services.vm.step.Map"
-				disabled="false"
-				id="d0780a845aad486dbb4bc35fec44c6ee"
-				lineNumber="5">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="819131967b40404382aec13791f97902"
-					fixedValue="false">
+		</link>
+		<invoke id="6aa651f382dc454eaf52eae51fac16ce"
+			resultName="result6aa651f382dc454eaf52eae51fac16ce"
+			serviceId="nabu.frameworks.inbox.crud.inboxDefinitionTrigger.services.list"
+			x="144"
+			y="231">
+			<link id="03655bc817e84d77bc8086be84e10402">
+				<from>input/connectionId</from>
+				<to>connectionId</to>
+			</link>
+			<link id="ba818b0355944c448af502fd1d7bcfe2">
+				<from>output/definitions/id</from>
+				<to>filter/inboxDefinitionId</to>
+			</link>
+		</invoke>
+		<link id="83377c9ee63a473c933e6787acae0ba2">
+			<from>result6aa651f382dc454eaf52eae51fac16ce/results</from>
+			<to>triggers</to>
+		</link>
+	</map>
+	<for id="d83ba2e934fd49dc87ad7499b4197a75"
+		variable="definition">
+		<map id="d0780a845aad486dbb4bc35fec44c6ee">
+			<link id="819131967b40404382aec13791f97902">
 				<from>links[inboxDefinitionId == /definition/id]</from>
 				<to>definition/links</to>
-			</steps>
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="6687702a6ce84f71a1e203ef180353a1"
-					fixedValue="false">
+			</link>
+			<link id="6687702a6ce84f71a1e203ef180353a1">
 				<from>states[inboxDefinitionId == /definition/id]</from>
 				<to>definition/states</to>
-			</steps>
-		</steps>
+			</link>
+			<link id="27dfb1ea131449e789a2df93ee538fd7">
+				<from>triggers[inboxDefinitionId == /definition/id]</from>
+				<to>definition/triggers</to>
+			</link>
+		</map>
 		<query>output/definitions</query>
-	</steps>
+	</for>
 </sequence>

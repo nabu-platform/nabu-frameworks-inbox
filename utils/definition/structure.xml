@@ -1,4 +1,5 @@
 <structure name="definition" superType="nabu.frameworks.inbox.database.types.inboxDefinition">
     <structure collectionName="inboxDefinitionLinks" definition="nabu.frameworks.inbox.database.types.inboxDefinitionLink" maxOccurs="unbounded" minOccurs="0" name="links"/>
     <structure collectionName="inboxDefinitionStates" definition="nabu.frameworks.inbox.database.types.inboxDefinitionState" maxOccurs="unbounded" minOccurs="0" name="states"/>
+    <structure collectionName="inboxDefinitionTriggers" definition="nabu.frameworks.inbox.database.types.inboxDefinitionTrigger" maxOccurs="unbounded" minOccurs="0" name="triggers"/>
 </structure>

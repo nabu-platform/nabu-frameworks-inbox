@@ -1,69 +1,53 @@
-<sequence xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-		disabled="false"
-		id="7dd16e5191104b24a1c9aa8c89b88519"
-		lineNumber="1">
-	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
-			disabled="false"
-			id="469b34ad16194347a43ce5f839d0ad29"
-			label="input/definitions"
-			lineNumber="2">
-		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-				disabled="false"
-				id="a0754e0526894a5299202ee035c26e80"
-				serviceId="nabu.services.jdbc.Services.merge"
-				resultName="result0b8aeba0cf554438a11b5c43dc423f28"
-				temporaryMapping="true"
-				x="96"
-				y="101"
-				invocationOrder="0"
-				asynchronous="false"
-				recache="false">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="d5528a20d2324346ba28660eb569ca8f"
-					fixedValue="false">
+<sequence id="7dd16e5191104b24a1c9aa8c89b88519">
+	<map id="469b34ad16194347a43ce5f839d0ad29"
+		label="input/definitions">
+		<invoke id="a0754e0526894a5299202ee035c26e80"
+			resultName="result0b8aeba0cf554438a11b5c43dc423f28"
+			serviceId="nabu.services.jdbc.Services.merge"
+			x="96"
+			y="101">
+			<link id="d5528a20d2324346ba28660eb569ca8f">
 				<from>input/connectionId</from>
 				<to>connection</to>
-			</steps>
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="871efa97453d4939950d1d5cf4400c4b"
-					fixedValue="false">
+			</link>
+			<link id="871efa97453d4939950d1d5cf4400c4b">
 				<from>input/definitions</from>
 				<to>instances</to>
-			</steps>
-		</steps>
-	</steps>
-	<steps xsi:type="be.nabu.libs.services.vm.step.Map"
-			disabled="false"
-			id="315cac6c83cf4b26aeb8f86b5743dcf2"
-			label="input/states"
-			lineNumber="3">
-		<steps xsi:type="be.nabu.libs.services.vm.step.Invoke"
-				disabled="false"
-				id="298390a5409d473b88afc535738c9d9f"
-				serviceId="nabu.services.jdbc.Services.merge"
-				resultName="result0b8aeba0cf554438a11b5c43dc423f28"
-				temporaryMapping="true"
-				x="96"
-				y="101"
-				invocationOrder="0"
-				asynchronous="false"
-				recache="false">
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="af65234eaba54b9c8bcf7904f3310052"
-					fixedValue="false">
+			</link>
+		</invoke>
+	</map>
+	<map id="315cac6c83cf4b26aeb8f86b5743dcf2"
+		label="input/states">
+		<invoke id="298390a5409d473b88afc535738c9d9f"
+			resultName="result0b8aeba0cf554438a11b5c43dc423f28"
+			serviceId="nabu.services.jdbc.Services.merge"
+			x="96"
+			y="101">
+			<link id="af65234eaba54b9c8bcf7904f3310052">
 				<from>input/connectionId</from>
 				<to>connection</to>
-			</steps>
-			<steps xsi:type="be.nabu.libs.services.vm.step.Link"
-					disabled="false"
-					id="71f3a903118e474fb069ce45c37ed0a0"
-					fixedValue="false">
+			</link>
+			<link id="71f3a903118e474fb069ce45c37ed0a0">
 				<from>input/states</from>
 				<to>instances</to>
-			</steps>
-		</steps>
-	</steps>
+			</link>
+		</invoke>
+	</map>
+	<map id="7c5af5bfeb7e44c198accceb033e52ec"
+		label="input/triggers">
+		<invoke id="faf798ef12ac47f0919307f8081225db"
+			resultName="resultfaf798ef12ac47f0919307f8081225db"
+			serviceId="nabu.services.jdbc.Services.merge"
+			x="124"
+			y="81">
+			<link id="43138b1d028b477386ef96974a23f9ab">
+				<from>input/connectionId</from>
+				<to>connection</to>
+			</link>
+			<link id="be7d8eb92b4a4365b9b7d27823756118">
+				<from>input/triggers</from>
+				<to>instances</to>
+			</link>
+		</invoke>
+	</map>
 </sequence>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<node artifactManager="be.nabu.eai.module.data.model.DataModelManager" created="2025-09-12T10:09:47.491+02:00" lastModified="2025-11-03T14:12:19.500+01:00" leaf="true" version="66">
+<node artifactManager="be.nabu.eai.module.data.model.DataModelManager" created="2025-09-12T10:09:47.491+02:00" lastModified="2025-12-02T13:27:56.912+01:00" leaf="true" version="71">
     <environmentId>ares</environmentId>
     <hidden>false</hidden>
     <locked>false</locked>
@@ -10,4 +10,5 @@
     <references>nabu.frameworks.inbox.database.types.inboxMessageProperty</references>
     <references>nabu.frameworks.inbox.database.types.inboxMessageRecipient</references>
     <references>nabu.frameworks.inbox.database.types.inboxDefinitionState</references>
+    <references>nabu.frameworks.inbox.database.types.inboxDefinitionTrigger</references>
 </node>
